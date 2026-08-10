@@ -40,17 +40,7 @@ The resource creates its required MySQL tables automatically on startup. `recipe
 The resource automatically registers this item into the running NODE7 Core if it is not already present:
 
 ```lua
-crafting_table = {
-    name = 'crafting_table',
-    label = 'Crafting Table',
-    weight = 5000,
-    type = 'item',
-    image = 'crafting_table.png',
-    unique = false,
-    useable = true,
-    shouldClose = true,
-    description = 'A portable work table used for crafting goods.'
-}
+crafting_table = { name = 'crafting_table', label = 'Crafting Table', weight = 5000, type = 'item', image = 'crafting_table.png', unique = false, useable = true, shouldClose = true, description = 'A portable work table used for crafting goods.' },
 ```
 
 For the inventory icon, add your preferred `crafting_table.png` to:
