@@ -1,0 +1,25 @@
+$engine: 3
+$onesync: on
+name: NODE7 Crafting
+version: 1.0.1
+author: NODE7 Development Studios
+description: Server-authoritative portable crafting tables and universal recipe backend for NODE7 RedM.
+
+tasks:
+  - action: ensure_dir
+    path: ./resources/[node7]
+
+  - action: copy_path
+    src: ./node7-crafting
+    dest: ./resources/[node7]/node7-crafting
+
+  - action: connect_database
+
+  - action: query_database
+    file: ./node7-crafting/recipe/node7-crafting.sql
+
+  - action: append_file
+    file: ./server.cfg
+    data: |
+      exec @node7-crafting/permissions.cfg
+      ensure node7-crafting
